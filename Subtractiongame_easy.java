@@ -15,7 +15,7 @@ void main() {
 	    }
 	  int n =Integer.parseInt(inputn);
 	  
-	  //入力が１～３の範囲か判定
+	  //入力が１～３の範囲か判定ｎが1以上4以下
 	  if(1 <= n&&n<4){ 
 		  i = i-n;
 	 /*プレイヤーの状況毎の判定
@@ -44,7 +44,7 @@ void main() {
 		   
 		
 		   else{
-			 r = new java.util.Random().nextInt(3) +1;  
+			 r = new java.util.Random().nextInt(3) +1; //←0,1,2に+1して「1本～3本」取る
 		 }
 		 IO.println("CPUは"+r+"本取りました。"); 
 		 i=i-r;
@@ -58,9 +58,10 @@ void main() {
 		 
 		  
 		  continue; 
+		  //4以上の数を入力した場合（取り過ぎ）
 	} else {
 		IO.println("取れる本数は1から３本です");
-		continue; 
+		continue; //6行目に戻る
 	
 	}
 	
