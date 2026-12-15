@@ -21,8 +21,9 @@ public class SritoriSeach extends HttpServlet {
         //ブラウザから受け取り
         request.setCharacterEncoding("UTF-8");
         String[] rawWords = request.getParameterValues("word");
+        //とりあえずrawWordsに入れる
 
-        //空欄と空白消して詰める
+        //空欄と空白消して詰めたものをvalidWordsに
         List<String> validWords = new ArrayList<>();
         if (rawWords != null) {
             for (String w : rawWords) {
@@ -31,14 +32,14 @@ public class SritoriSeach extends HttpServlet {
                 }
             }
         }
-        // 配列
+        //  ×(word) ○(words)
         String[] words = validWords.toArray(new String[0]);
 
-        // 探索配列（可変）
+        // 暫定1位格納用（可変）
         List<String> bestRoute = new ArrayList<>();
         //単語の未使用or使用済みチェック用        
         boolean[] used = new boolean[words.length];
-        //仮の1位        
+        //進行中の並び順用        
         List<String> currentRoute = new ArrayList<>();
 　　　　　//探索メソッドに渡す
         search(words, used, currentRoute, bestRoute);
@@ -85,17 +86,24 @@ public class SritoriSeach extends HttpServlet {
         char firstChar = word2.charAt(0);
         return lastChar == firstChar;
     }
-
+//特殊な文字のパターンに対応
     private char getLastChar(String word) {
         int index = word.length() - 1;
         char last = word.charAt(index);
         if (last == 'ー' && index > 0) {
             last = word.charAt(index - 1);//ーが末尾の場合その1個前を最後として扱う（ー１）
         }
+        //文字の拗音と促音を変換する
         return switch (last) {
-            case 'ぁ' -> 'あ'; case 'ぃ' -> 'い'; case 'ぅ' -> 'う';
-            case 'ぇ' -> 'え'; case 'ぉ' -> 'お'; case 'ゃ' -> 'や';
-            case 'ゅ' -> 'ゆ'; case 'ょ' -> 'よ'; case 'っ' -> 'つ';
+            case 'ぁ' -> 'あ';
+            case 'ぃ' -> 'い'; 
+            case 'ぅ' -> 'う';
+            case 'ぇ' -> 'え';
+            case 'ぉ' -> 'お';
+            case 'ゃ' -> 'や';
+            case 'ゅ' -> 'ゆ'; 
+            case 'ょ' -> 'よ'; 
+            case 'っ' -> 'つ';
             default -> last;
         };
     }
