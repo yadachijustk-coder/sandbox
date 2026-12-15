@@ -53,6 +53,7 @@ public class SritoriSeach extends HttpServlet {
         out.println("<h2>しりとり探索結果</h2>");
         out.println("<p>つながり数：" + bestRoute.size() + "個</p>");
         out.println("<p>並び順：" + String.join(" → ", bestRoute) + "</p>");
+                //何回もテストできるように。戻る。一応追加。
         out.println("<br><a href='javascript:history.back()'>戻る</a>");
         out.println("</body></html>");
     }
