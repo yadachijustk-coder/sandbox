@@ -94,7 +94,7 @@ public class SritoriSeach extends HttpServlet {
         if (last == 'ー' && index > 0) {
             last = word.charAt(index - 1);//ーが末尾の場合その1個前を最後として扱う（ー１）
         }
-        //文字の拗音と促音を変換する
+        //文字の拗音と促音を変換
         return switch (last) {
             case 'ぁ' -> 'あ';
             case 'ぃ' -> 'い'; 
