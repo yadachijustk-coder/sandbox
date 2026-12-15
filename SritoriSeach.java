@@ -66,7 +66,7 @@ public class SritoriSeach extends HttpServlet {
         for (int i = 0; i < words.length; i++) {
             if (used[i]) continue;
 
-            String nextWord = words[i];//未使用ならnextWordに入れる
+            String nextWord = words[i];
             if (currentRoute.isEmpty() || canConnect(currentRoute.getLast(), nextWord)) {
                 used[i] = true;
                 currentRoute.add(nextWord);
