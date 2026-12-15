@@ -18,11 +18,11 @@ public class SritoriSeach extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        //パラメータの受け取り
+        //ブラウザから受け取り
         request.setCharacterEncoding("UTF-8");
         String[] rawWords = request.getParameterValues("word");
 
-        // 詰める
+        //空欄と空白消して詰める
         List<String> validWords = new ArrayList<>();
         if (rawWords != null) {
             for (String w : rawWords) {
@@ -34,11 +34,13 @@ public class SritoriSeach extends HttpServlet {
         // 配列
         String[] words = validWords.toArray(new String[0]);
 
-        // 探索
+        // 探索配列（可変）
         List<String> bestRoute = new ArrayList<>();
+        //単語の未使用or使用済みチェック用        
         boolean[] used = new boolean[words.length];
+        //仮の1位        
         List<String> currentRoute = new ArrayList<>();
-
+　　　　　//探索メソッドに渡す
         search(words, used, currentRoute, bestRoute);
 
         // 結果出力
@@ -48,23 +50,23 @@ public class SritoriSeach extends HttpServlet {
         out.println("<!DOCTYPE html>");
         out.println("<html><head><meta charset='UTF-8'><title>探索結果</title></head><body>");
         out.println("<h2>しりとり探索結果</h2>");
-        out.println("<p>一番長く続いた数：" + bestRoute.size() + "個</p>");
+        out.println("<p>つながり数：" + bestRoute.size() + "個</p>");
         out.println("<p>並び順：" + String.join(" → ", bestRoute) + "</p>");
         out.println("<br><a href='javascript:history.back()'>戻る</a>");
         out.println("</body></html>");
     }
 
-    // 探索（bestRoute を引数で受け取るように変更）
+    // 探索メソッド（Siritori06から変更）
     private void search(String[] words, boolean[] used, List<String> currentRoute, List<String> bestRoute) {
-        if (currentRoute.size() > bestRoute.size()) {
-            bestRoute.clear();
-            bestRoute.addAll(currentRoute);
+        if (currentRoute.size() > bestRoute.size()) {//暫定1位決定戦
+            bestRoute.clear();//前1位消去
+            bestRoute.addAll(currentRoute);//新1位格納
         }
 
         for (int i = 0; i < words.length; i++) {
             if (used[i]) continue;
 
-            String nextWord = words[i];
+            String nextWord = words[i];//未使用ならnextWordに入れる
             if (currentRoute.isEmpty() || canConnect(currentRoute.getLast(), nextWord)) {
                 used[i] = true;
                 currentRoute.add(nextWord);
@@ -77,8 +79,8 @@ public class SritoriSeach extends HttpServlet {
         }
     }
 
-    private boolean canConnect(String word1, String word2) {
-        char lastChar = getLastChar(word1);
+    private boolean canConnect(String word1, String word2) {//つながり判定
+        char lastChar = getLastChar(word1);//末尾の1字を取る
         if (lastChar == 'ん') return false;
         char firstChar = word2.charAt(0);
         return lastChar == firstChar;
@@ -88,7 +90,7 @@ public class SritoriSeach extends HttpServlet {
         int index = word.length() - 1;
         char last = word.charAt(index);
         if (last == 'ー' && index > 0) {
-            last = word.charAt(index - 1);
+            last = word.charAt(index - 1);//ーが末尾の場合その1個前を最後として扱う（ー１）
         }
         return switch (last) {
             case 'ぁ' -> 'あ'; case 'ぃ' -> 'い'; case 'ぅ' -> 'う';
