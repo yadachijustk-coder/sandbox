@@ -58,7 +58,7 @@ public class SritoriSeach extends HttpServlet {
         out.println("</body></html>");
     }
 
-    // 探索メソッド（Siritori06から引数に変更）
+    // 探索メソッド（Siritori06から引数使用に変更）
     private void search(String[] words, boolean[] used, List<String> currentRoute, List<String> bestRoute) {
         if (currentRoute.size() > bestRoute.size()) {//暫定1位決定戦
             bestRoute.clear();//前1位消去
