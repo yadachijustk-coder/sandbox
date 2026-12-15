@@ -23,7 +23,7 @@ public class SritoriSeach extends HttpServlet {
         String[] rawWords = request.getParameterValues("word");
         //とりあえずrawWordsに入れる
 
-        //空欄と空白消して詰めたものをvalidWordsに
+        //空欄と空白消して詰めて使用可素材をvalidWordsに
         List<String> validWords = new ArrayList<>();
         if (rawWords != null) {
             for (String w : rawWords) {
@@ -57,7 +57,7 @@ public class SritoriSeach extends HttpServlet {
         out.println("</body></html>");
     }
 
-    // 探索メソッド（Siritori06から変更）
+    // 探索メソッド（Siritori06から引数に変更）
     private void search(String[] words, boolean[] used, List<String> currentRoute, List<String> bestRoute) {
         if (currentRoute.size() > bestRoute.size()) {//暫定1位決定戦
             bestRoute.clear();//前1位消去
@@ -86,7 +86,7 @@ public class SritoriSeach extends HttpServlet {
         char firstChar = word2.charAt(0);
         return lastChar == firstChar;
     }
-//特殊な文字のパターンに対応
+//例外的文字パターンに対応
     private char getLastChar(String word) {
         int index = word.length() - 1;
         char last = word.charAt(index);
