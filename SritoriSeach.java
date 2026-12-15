@@ -18,11 +18,11 @@ public class SritoriSeach extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        // 1. 文字化け対策とパラメータの受け取り
+        //パラメータの受け取り
         request.setCharacterEncoding("UTF-8");
         String[] rawWords = request.getParameterValues("word");
 
-        // 空欄（未入力）を除外してリストに詰める
+        // 詰める
         List<String> validWords = new ArrayList<>();
         if (rawWords != null) {
             for (String w : rawWords) {
@@ -31,17 +31,17 @@ public class SritoriSeach extends HttpServlet {
                 }
             }
         }
-        // 配列に変換
+        // 配列
         String[] words = validWords.toArray(new String[0]);
 
-        // 2. 探索の実行（※サーブレットではメソッド内にリストを作るのが重要！）
+        // 探索
         List<String> bestRoute = new ArrayList<>();
         boolean[] used = new boolean[words.length];
         List<String> currentRoute = new ArrayList<>();
 
         search(words, used, currentRoute, bestRoute);
 
-        // 3. 結果をブラウザに出力
+        // 結果出力
         response.setContentType("text/html; charset=UTF-8");
         PrintWriter out = response.getWriter();
 
@@ -54,7 +54,7 @@ public class SritoriSeach extends HttpServlet {
         out.println("</body></html>");
     }
 
-    // 再帰探索メソッド（bestRoute を引数で受け取るように変更）
+    // 探索（bestRoute を引数で受け取るように変更）
     private void search(String[] words, boolean[] used, List<String> currentRoute, List<String> bestRoute) {
         if (currentRoute.size() > bestRoute.size()) {
             bestRoute.clear();
